@@ -83,20 +83,39 @@ Escolha o guia do seu sistema operacional.
 
 ### Windows
 
-No Windows, a instalação e a execução são feitas por **dois arquivos** na pasta do projeto. Basta dar **dois cliques** em cada um (não é preciso digitar comandos).
+No Windows, a instalação e a execução são feitas por **dois arquivos** na pasta do projeto: `instalar_api.bat` e `iniciar_api.bat`.
+
+> **Por que não usar dois cliques?** Arquivos `.bat` baixados da internet costumam ser **bloqueados** pelo Windows quando executados com duplo clique. Por isso, os passos abaixo utilizam o **Prompt de Comando** (`cmd`).
+
+#### 2.0 — Abrir o Prompt de Comando na pasta do projeto
+
+1. Pressione as teclas `Windows + R`, digite `cmd` e pressione **Enter**  
+   *(ou pesquise "Prompt de Comando" no menu Iniciar)*.
+2. Uma janela preta (terminal) será aberta.
+3. Navegue até a pasta onde você extraiu o projeto com o comando `cd`. Exemplo — se a pasta estiver em Downloads:
+
+   ```text
+   cd C:\Users\SEU_USUARIO\Downloads\fundamentos-api
+   ```
+
+   Substitua `SEU_USUARIO` pelo seu usuário do Windows e ajuste o caminho se tiver extraído em outro local (por exemplo, `Documentos`).
+
+   > **Dica:** digite `cd ` (com espaço no final), depois **arraste a pasta do projeto** da janela do Explorador de Arquivos para dentro do Prompt de Comando. O caminho completo será preenchido automaticamente. Pressione **Enter**.
+
+4. Confirme que está na pasta correta: o terminal deve listar arquivos como `instalar_api.bat` e `iniciar_api.bat` se você digitar `dir` e pressionar **Enter**.
 
 #### 2.1 — Instalar dependências (apenas na primeira vez)
 
-1. Abra a pasta do projeto no Explorador de Arquivos.
-2. Dê **dois cliques** no arquivo:
+Com o Prompt de Comando aberto **na pasta do projeto**, digite o nome do arquivo e pressione **Enter**:
 
-   ```text
-   instalar_api.bat
-   ```
+```text
+instalar_api.bat
+```
 
-3. Uma janela preta (terminal) será aberta. Aguarde até aparecer a mensagem de instalação concluída.
-4. Se aparecer algum erro sobre Python não encontrado, volte ao **Passo 1** e reinstale o Python marcando **Add python.exe to PATH**.
-5. Pressione uma tecla para fechar a janela quando solicitado.
+Aguarde até aparecer a mensagem de instalação concluída.
+
+- Se aparecer erro sobre Python não encontrado, volte ao **Passo 1** e reinstale o Python marcando **Add python.exe to PATH**.
+- Pressione uma tecla para fechar a janela quando solicitado.
 
 O que este arquivo faz:
 
@@ -107,18 +126,19 @@ O que este arquivo faz:
 
 #### 2.2 — Iniciar a API (sempre que for usar)
 
-1. Na pasta do projeto, dê **dois cliques** no arquivo:
+1. Abra o Prompt de Comando e navegue até a pasta do projeto (mesmo procedimento do item **2.0**).
+2. Digite o comando abaixo e pressione **Enter**:
 
    ```text
    iniciar_api.bat
    ```
 
-2. Mantenha a janela **aberta** enquanto estiver usando a API.
-3. Abra o navegador e acesse:
+3. Mantenha a janela **aberta** enquanto estiver usando a API.
+4. Abra o navegador e acesse:
    - **Documentação do curso:** [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
    - **Documentação interativa (Swagger):** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-4. Para **parar** a API, feche a janela do terminal ou pressione `Ctrl + C` nela.
+5. Para **parar** a API, feche a janela do terminal ou pressione `Ctrl + C` nela.
 
 ---
 
@@ -214,7 +234,7 @@ Para parar a API, pressione `Ctrl + C` no Terminal.
 
 | Sistema   | Instalar (1ª vez)        | Executar a API        |
 |-----------|--------------------------|------------------------|
-| Windows   | `instalar_api.bat`       | `iniciar_api.bat`      |
+| Windows   | No `cmd`: `instalar_api.bat` | No `cmd`: `iniciar_api.bat` |
 | macOS     | `python3 -m pip install uv` → `uv sync` | `uv run uvicorn main:app --reload` |
 | Linux     | `python3 -m pip install uv` → `uv sync` | `uv run uvicorn main:app --reload` |
 
@@ -236,7 +256,7 @@ Durante os exercícios, você pode cadastrar, alterar ou excluir produtos. O arq
    - De: `banco_dados_bkp - Cópia.db` (ou nome semelhante)
    - Para: `banco_dados.db`
 6. O arquivo `banco_dados_bkp.db` original deve **permanecer** na pasta (não apague o backup).
-7. Inicie a API novamente com `iniciar_api.bat`.
+7. Inicie a API novamente: abra o `cmd` na pasta do projeto e execute `iniciar_api.bat`.
 
 ### Windows (Prompt de Comando)
 
@@ -274,7 +294,11 @@ Reinstale o Python marcando **Add python.exe to PATH**. Feche e abra novamente o
 
 ### "Dependências não instaladas" ao iniciar (Windows)
 
-Execute primeiro o `instalar_api.bat` e aguarde a mensagem de sucesso.
+Execute primeiro o `instalar_api.bat` no Prompt de Comando e aguarde a mensagem de sucesso.
+
+### Arquivo `.bat` bloqueado ou não executa (Windows)
+
+Arquivos baixados da internet podem ser bloqueados pelo Windows. **Não use duplo clique.** Abra o Prompt de Comando, navegue até a pasta do projeto com `cd` e execute o arquivo digitando seu nome (por exemplo: `instalar_api.bat`).
 
 ### Porta já em uso / erro ao iniciar
 
