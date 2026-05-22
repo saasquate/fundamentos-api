@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de API — Documentação</title>
+    <style>
+        :root {
+            --cor-primaria: #2563eb;
+            --cor-fundo: #f8fafc;
+            --cor-texto: #1e293b;
+            --cor-borda: #e2e8f0;
+            --cor-metodo-get: #16a34a;
+            --cor-metodo-post: #2563eb;
+            --cor-metodo-put: #d97706;
+            --cor-metodo-patch: #7c3aed;
+            --cor-metodo-delete: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--cor-borda);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--cor-primaria);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        section {
+            background: #fff;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .endpoint {
+            border: 1px solid var(--cor-borda);
+            border-radius: 6px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .endpoint:last-child {
+            margin-bottom: 0;
+        }
+
+        .endpoint-cabecalho {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .metodo {
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .metodo-get {
+            background: var(--cor-metodo-get);
+        }
+
+        .metodo-post {
+            background: var(--cor-metodo-post);
+        }
+
+        .metodo-put {
+            background: var(--cor-metodo-put);
+        }
+
+        .metodo-patch {
+            background: var(--cor-metodo-patch);
+        }
+
+        .metodo-delete {
+            background: var(--cor-metodo-delete);
+        }
+
+        .destaque-chave {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            font-family: ui-monospace, monospace;
+            font-weight: 600;
+            margin: 0.75rem 0;
+        }
+
+        .rota {
+            font-family: ui-monospace, monospace;
+            font-weight: 600;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            margin: 0.75rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid var(--cor-borda);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        ul {
+            padding-left: 1.25rem;
+            margin: 0.5rem 0;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fundamentos de API</h1>
+            <p class="subtitulo">Documentação da API de Produtos</p>
+        </header>
+
+        <section>
+            <h2>Sobre a API</h2>
+            <p>
+                Esta API simula um cenário real de integração com banco de dados.
+                Utilize os endpoints abaixo para realizar operações de CRUD na tabela
+                <strong>Produtos</strong>.
+            </p>
+        </section>
+
+        <section>
+            <h2>Autenticação</h2>
+            <p>
+                Rotas que criam, alteram ou excluem dados (POST, PUT, PATCH e DELETE) exigem autenticação por <strong>API Key</strong>,
+                enviada no header da requisição:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Header</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>X-API-Key</code></td>
+                        <td>
+                            <div class="destaque-chave">j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                Sem a API Key ou com valor incorreto, a API retorna status <code>401</code>.
+            </p>
+        </section>
+
+        <section>
+            <h2>Rate Limit</h2>
+            <p>
+                Todas as rotas possuem limite de <strong>60 requisições por minuto</strong>
+                por cliente. As informações aparecem nos headers de cada resposta:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Header</th>
+                        <th>Descrição</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>X-RateLimit-Limit</code></td>
+                        <td>Limite máximo de requisições na janela (60)</td>
+                    </tr>
+                    <tr>
+                        <td><code>X-RateLimit-Remaining</code></td>
+                        <td>Requisições restantes na janela atual</td>
+                    </tr>
+                    <tr>
+                        <td><code>X-RateLimit-Reset</code></td>
+                        <td>Segundos até a janela de rate limit ser reiniciada</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                Ao exceder o limite, a API retorna status <code>429</code> com a mensagem
+                de erro no corpo da resposta.
+            </p>
+        </section>
+
+        <section>
+            <h2>Endpoints</h2>
+
+            <article class="endpoint">
+                <div class="endpoint-cabecalho">
+                    <span class="metodo metodo-get">GET</span>
+                    <span class="rota">/produtos</span>
+                </div>
+                <p>Lista todos os produtos com paginação e filtros opcionais.</p>
+
+                <h3>Query strings</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parâmetro</th>
+                            <th>Tipo</th>
+                            <th>Padrão</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>page</code></td>
+                            <td>inteiro</td>
+                            <td>1</td>
+                            <td>Número da página (paginação por offset)</td>
+                        </tr>
+                        <tr>
+                            <td><code>limit</code></td>
+                            <td>inteiro</td>
+                            <td>10</td>
+                            <td>Itens por página (máximo 10)</td>
+                        </tr>
+                        <tr>
+                            <td><code>id</code></td>
+                            <td>inteiro</td>
+                            <td>—</td>
+                            <td>Filtra por identificador do produto</td>
+                        </tr>
+                        <tr>
+                            <td><code>produto</code></td>
+                            <td>texto</td>
+                            <td>—</td>
+                            <td>Filtra por nome do produto (busca parcial)</td>
+                        </tr>
+                        <tr>
+                            <td><code>categoria</code></td>
+                            <td>texto</td>
+                            <td>—</td>
+                            <td>Filtra por categoria (busca parcial)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Headers de paginação</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Header</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>X-Total-Items</code></td>
+                            <td>Total de itens encontrados (com filtros aplicados)</td>
+                        </tr>
+                        <tr>
+                            <td><code>X-Total-Pages</code></td>
+                            <td>Total de páginas disponíveis</td>
+                        </tr>
+                        <tr>
+                            <td><code>X-Page</code></td>
+                            <td>Página atual</td>
+                        </tr>
+                        <tr>
+                            <td><code>X-Limit</code></td>
+                            <td>Quantidade de itens por página</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemplo de requisição</h3>
+                <pre>GET /produtos?page=1&amp;limit=10&amp;categoria=Laticínios</pre>
+
+                <h3>Exemplo de resposta (200)</h3>
+                <pre>[
+  {
+    "id": 1,
+    "produto": "Leite Integral",
+    "categoria": "Laticínios",
+    "valor": 6.99
+  }
+]</pre>
+            </article>
+
+            <article class="endpoint">
+                <div class="endpoint-cabecalho">
+                    <span class="metodo metodo-get">GET</span>
+                    <span class="rota">/produtos/{id}</span>
+                </div>
+                <p>Consulta um produto específico pelo identificador único.</p>
+
+                <h3>Parâmetro de path</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parâmetro</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id</code></td>
+                            <td>inteiro</td>
+                            <td>Identificador único do produto</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemplo de requisição</h3>
+                <pre>GET /produtos/1</pre>
+
+                <h3>Exemplo de resposta (200)</h3>
+                <pre>{
+  "id": 1,
+  "produto": "Leite Integral",
+  "categoria": "Laticínios",
+  "valor": 6.99
+}</pre>
+
+                <h3>Resposta de erro (404)</h3>
+                <pre>{
+  "detail": "Produto não encontrado"
+}</pre>
+            </article>
+
+            <article class="endpoint">
+                <div class="endpoint-cabecalho">
+                    <span class="metodo metodo-post">POST</span>
+                    <span class="rota">/produtos</span>
+                </div>
+                <p>
+                    Cadastra um novo produto. <strong>Requer autenticação</strong> via header
+                    <code>X-API-Key</code>.
+                </p>
+
+                <h3>Headers obrigatórios</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Header</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>X-API-Key</code></td>
+                            <td><code>j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Content-Type</code></td>
+                            <td><code>application/json</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Corpo da requisição (JSON)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Tipo</th>
+                            <th>Obrigatório</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>produto</code></td>
+                            <td>texto</td>
+                            <td>sim</td>
+                            <td>Nome do produto</td>
+                        </tr>
+                        <tr>
+                            <td><code>categoria</code></td>
+                            <td>texto</td>
+                            <td>sim</td>
+                            <td>Categoria do produto</td>
+                        </tr>
+                        <tr>
+                            <td><code>valor</code></td>
+                            <td>número</td>
+                            <td>sim</td>
+                            <td>Valor do produto (maior que zero)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemplo de requisição</h3>
+                <pre>POST /produtos
+X-API-Key: j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao
+Content-Type: application/json
+
+{
+  "produto": "Água Mineral",
+  "categoria": "Bebidas",
+  "valor": 3.49
+}</pre>
+
+                <h3>Exemplo de resposta (201)</h3>
+                <pre>{
+  "id": 51,
+  "produto": "Água Mineral",
+  "categoria": "Bebidas",
+  "valor": 3.49
+}</pre>
+
+                <h3>Resposta de erro (401)</h3>
+                <pre>{
+  "detail": "API Key inválida ou não informada"
+}</pre>
+            </article>
+
+            <article class="endpoint">
+                <div class="endpoint-cabecalho">
+                    <span class="metodo metodo-put">PUT</span>
+                    <span class="rota">/produtos/{id}</span>
+                </div>
+                <p>
+                    Substitui todos os dados de um produto existente.
+                    <strong>Requer autenticação</strong> via header <code>X-API-Key</code>.
+                    Todos os campos do corpo são obrigatórios.
+                </p>
+
+                <h3>Headers obrigatórios</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Header</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>X-API-Key</code></td>
+                            <td><code>j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Content-Type</code></td>
+                            <td><code>application/json</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Corpo da requisição (JSON)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Tipo</th>
+                            <th>Obrigatório</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>produto</code></td>
+                            <td>texto</td>
+                            <td>sim</td>
+                            <td>Nome do produto</td>
+                        </tr>
+                        <tr>
+                            <td><code>categoria</code></td>
+                            <td>texto</td>
+                            <td>sim</td>
+                            <td>Categoria do produto</td>
+                        </tr>
+                        <tr>
+                            <td><code>valor</code></td>
+                            <td>número</td>
+                            <td>sim</td>
+                            <td>Valor do produto (maior que zero)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemplo de requisição</h3>
+                <pre>PUT /produtos/1
+X-API-Key: j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao
+Content-Type: application/json
+
+{
+  "produto": "Leite Desnatado",
+  "categoria": "Laticínios",
+  "valor": 5.99
+}</pre>
+
+                <h3>Exemplo de resposta (200)</h3>
+                <pre>{
+  "id": 1,
+  "produto": "Leite Desnatado",
+  "categoria": "Laticínios",
+  "valor": 5.99
+}</pre>
+
+                <h3>Resposta de erro (404)</h3>
+                <pre>{
+  "detail": "Produto não encontrado"
+}</pre>
+            </article>
+
+            <article class="endpoint">
+                <div class="endpoint-cabecalho">
+                    <span class="metodo metodo-patch">PATCH</span>
+                    <span class="rota">/produtos/{id}</span>
+                </div>
+                <p>
+                    Atualiza parcialmente os dados de um produto — envie apenas os campos
+                    que deseja alterar. <strong>Requer autenticação</strong> via header
+                    <code>X-API-Key</code>.
+                </p>
+
+                <h3>Headers obrigatórios</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Header</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>X-API-Key</code></td>
+                            <td><code>j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Content-Type</code></td>
+                            <td><code>application/json</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Corpo da requisição (JSON)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Tipo</th>
+                            <th>Obrigatório</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>produto</code></td>
+                            <td>texto</td>
+                            <td>não</td>
+                            <td>Nome do produto</td>
+                        </tr>
+                        <tr>
+                            <td><code>categoria</code></td>
+                            <td>texto</td>
+                            <td>não</td>
+                            <td>Categoria do produto</td>
+                        </tr>
+                        <tr>
+                            <td><code>valor</code></td>
+                            <td>número</td>
+                            <td>não</td>
+                            <td>Valor do produto (maior que zero)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemplo de requisição</h3>
+                <pre>PATCH /produtos/1
+X-API-Key: j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao
+Content-Type: application/json
+
+{
+  "valor": 6.49
+}</pre>
+
+                <h3>Exemplo de resposta (200)</h3>
+                <pre>{
+  "id": 1,
+  "produto": "Leite Desnatado",
+  "categoria": "Laticínios",
+  "valor": 6.49
+}</pre>
+
+                <h3>Resposta de erro (400)</h3>
+                <pre>{
+  "detail": "Informe ao menos um campo para atualizar"
+}</pre>
+
+                <h3>Resposta de erro (404)</h3>
+                <pre>{
+  "detail": "Produto não encontrado"
+}</pre>
+            </article>
+
+            <article class="endpoint">
+                <div class="endpoint-cabecalho">
+                    <span class="metodo metodo-delete">DELETE</span>
+                    <span class="rota">/produtos/{id}</span>
+                </div>
+                <p>
+                    Remove um produto do banco de dados pelo identificador único.
+                    <strong>Requer autenticação</strong> via header <code>X-API-Key</code>.
+                </p>
+
+                <h3>Headers obrigatórios</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Header</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>X-API-Key</code></td>
+                            <td><code>j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Parâmetro de path</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parâmetro</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id</code></td>
+                            <td>inteiro</td>
+                            <td>Identificador único do produto a ser excluído</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemplo de requisição</h3>
+                <pre>DELETE /produtos/51
+X-API-Key: j0DZmz6vupEWHEYzMiDy7nrZXMLZ3abJG0ygN4EJ778YMxao</pre>
+
+                <h3>Exemplo de resposta (200)</h3>
+                <pre>{
+  "id": 51,
+  "produto": "Água Mineral",
+  "categoria": "Bebidas",
+  "valor": 3.49
+}</pre>
+
+                <h3>Resposta de erro (401)</h3>
+                <pre>{
+  "detail": "API Key inválida ou não informada"
+}</pre>
+
+                <h3>Resposta de erro (404)</h3>
+                <pre>{
+  "detail": "Produto não encontrado"
+}</pre>
+            </article>
+        </section>
+    </div>
+</body>
+</html>
